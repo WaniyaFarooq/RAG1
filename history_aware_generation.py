@@ -71,12 +71,14 @@ def ask_question(user_question):
     ]
     
     result = model.invoke(messages)
-    if isinstance(result.content,list):
+    answer = ""
+
+    if isinstance(result.content, list):
         for item in result.content:
             if item.get("type") == "text":
-                answer+=print(item["text"]) +" "
+                answer += item["text"] + " "
     else:
-         answer = result.content
+        answer = result.content
     
     # Step 5: Remember this conversation
     chat_history.append(HumanMessage(content=user_question))
