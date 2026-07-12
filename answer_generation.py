@@ -20,7 +20,7 @@ db = Chroma(
 )
 
 # Search for relevant documents
-query = "How much did Microsoft pay to acquire GitHub?"
+query = "What was the original name of Microsoft before it became Microsoft?"
 
 retriever = db.as_retriever(search_kwargs={"k": 5})
 
@@ -74,4 +74,10 @@ print("\n--- Generated Response ---")
 # print("Full result:")
 # print(result)
 print("Content only:")
-print(result.content)
+
+if isinstance(result.content, list):
+    for item in result.content:
+        if item.get("type") == "text":
+            print(item["text"])
+else:
+    print(result.content)
