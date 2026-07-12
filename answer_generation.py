@@ -20,7 +20,7 @@ db = Chroma(
 )
 
 # Search for relevant documents
-query = "What was the original name of Microsoft before it became Microsoft?"
+query = "What was Microsoft's first hardware product release?"
 
 retriever = db.as_retriever(search_kwargs={"k": 5})
 
